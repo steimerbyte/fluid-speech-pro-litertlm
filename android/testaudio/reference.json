@@ -1,0 +1,18 @@
+{
+  "de_de": {
+    "file": "de_de_fleurs.wav",
+    "fleurs_file": "10004059102127011984.wav",
+    "transcription": "Für die besten Aussichten auf Hongkong sollten Sie die Insel verlassen und zum gegenüberliegenden Ufer von Kowloon fahren.",
+    "sample_rate": 16000,
+    "channels": 1,
+    "encoding": "pcm_s16le"
+  },
+  "en_us": {
+    "file": "en_us_fleurs.wav",
+    "fleurs_file": "1003119935936341070.wav",
+    "transcription": "However, due to the slow communication channels, styles in the west could lag behind by 25 to 30 year.",
+    "sample_rate": 16000,
+    "channels": 1,
+    "encoding": "pcm_s16le"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "audio/de_de_1.wav": {
+    "lang": "de_de",
+    "source_file": "17113436913741548046.wav",
+    "reference": "Löwenrudel agieren ähnlich wie Wolfs- oder Hunderudel, Tiere, die den Löwen (aber nicht anderen Großkatzen) im Verhalten überraschend ähneln und ebenso tödlich gegenüber ihrer Beute sind.",
+    "format": "pcm_s16le,16000,1,16,25.860000"
+  },
+  "audio/de_de_2.wav": {
+    "lang": "de_de",
+    "source_file": "9450525503727057365.wav",
+    "reference": "Da Kometen vor langer Zeit mit der Erde zusammenprallten, versprechen sich die Wissenschaftler Einblicke, wie Planeten, insbesondere die Erde, entstehen.",
+    "format": "pcm_s16le,16000,1,16,12.840000"
+  },
+  "audio/en_us_1.wav": {
+    "lang": "en_us",
+    "source_file": "12741024238657315067.wav",
+    "reference": "Unfortunately, studying traffic flow is difficult because driver behavior cannot be predicted with one-hundred percent certainty.",
+    "format": "pcm_s16le,16000,1,16,12.640000"
+  },
+  "audio/en_us_2.wav": {
+    "lang": "en_us",
+    "source_file": "18080893208509673354.wav",
+    "reference": "Current senator and Argentine First Lady Cristina Fernandez de Kirchner announced her presidential candidacy yesterday evening in La Plata, a city 50 kilometers (31 miles) away from Buenos Aires.",
+    "format": "pcm_s16le,16000,1,16,12.120000"
+  }
+}
