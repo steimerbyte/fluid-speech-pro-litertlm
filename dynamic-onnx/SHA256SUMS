@@ -1,0 +1,4 @@
+23166fa896eaae2d35f9ef07ffd7ceb557d7da34b3d5ab07820faac3aaf4b530  encoder.int8.onnx
+09e73f5ef2f6e7829972e8a6ad16f64133eec22fb4130be92df4830921188967  decoder.int8.onnx
+577cd3b4cc5257dcbc7b1c6645b896dfaba54ea7df429d76a954366c3dd3f411  joiner.int8.onnx
+d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d  tokens.txt

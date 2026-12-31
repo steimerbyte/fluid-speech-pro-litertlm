@@ -1,0 +1,266 @@
+[
+ {
+  "model": "fluid_dyn",
+  "clip": "de_de_1",
+  "duration_s": 25.86,
+  "threads": 2,
+  "runs_wall_s": [
+   2.678,
+   3.1288,
+   3.2589
+  ],
+  "runs_cpu_s": [
+   4.9566,
+   5.72,
+   5.9629
+  ],
+  "median_s": 3.1288,
+  "min_s": 2.678,
+  "median_rtf": 0.121,
+  "min_rtf": 0.1036,
+  "cpu_per_wall": 1.83,
+  "text": "Löwenrudel agieren ähnlich wie Wolfs- oder Hunderudel, Tiere, die den Löwen, aber nicht anderen Großkatzen im Verhalten überraschend ähneln und ebenso tödlich gegenüber ihrer Beute sind."
+ },
+ {
+  "model": "stock_int8",
+  "clip": "de_de_1",
+  "duration_s": 25.86,
+  "threads": 2,
+  "runs_wall_s": [
+   3.3969,
+   3.4237,
+   3.2314
+  ],
+  "runs_cpu_s": [
+   6.2749,
+   6.307,
+   5.941
+  ],
+  "median_s": 3.3969,
+  "min_s": 3.2314,
+  "median_rtf": 0.1314,
+  "min_rtf": 0.125,
+  "cpu_per_wall": 1.85,
+  "text": "Löwenrudel agieren ähnlich wie Wolfs- oder Hundenrudel. Tiere, die den Löwen, aber nicht anderen Großkatzen im Verhalten überraschend ähneln und ebenso tödlich gegenüber ihrer Beute sind."
+ },
+ {
+  "model": "fluid_int8",
+  "clip": "de_de_1",
+  "duration_s": 25.86,
+  "threads": 2,
+  "runs_wall_s": [
+   6.0788,
+   6.2756,
+   6.1841
+  ],
+  "runs_cpu_s": [
+   12.0482,
+   11.4826,
+   11.272
+  ],
+  "median_s": 6.1841,
+  "min_s": 6.0788,
+  "median_rtf": 0.2391,
+  "min_rtf": 0.2351,
+  "cpu_per_wall": 1.86,
+  "text": "Löwenrudel agieren ähnlich wie Wolfs- oder Hunderudel, Tiere, die den Löwen, aber nicht anderen Großkatzen im Verhalten überraschend ähneln und ebenso tödlich gegenüber ihrer Beute sind."
+ },
+ {
+  "model": "fluid_dyn",
+  "clip": "de_de_2",
+  "duration_s": 12.84,
+  "threads": 2,
+  "runs_wall_s": [
+   1.868,
+   1.7546,
+   1.682
+  ],
+  "runs_cpu_s": [
+   3.4188,
+   3.212,
+   3.3487
+  ],
+  "median_s": 1.7546,
+  "min_s": 1.682,
+  "median_rtf": 0.1367,
+  "min_rtf": 0.131,
+  "cpu_per_wall": 1.91,
+  "text": "Da Kometen vor langer Zeit mit der Erde zusammenbreiten, versprechen sich die Wissenschaftler Einblicke, wie Planeten, insbesondere die Erde, entstehen."
+ },
+ {
+  "model": "stock_int8",
+  "clip": "de_de_2",
+  "duration_s": 12.84,
+  "threads": 2,
+  "runs_wall_s": [
+   1.9481,
+   1.9317,
+   1.8493
+  ],
+  "runs_cpu_s": [
+   3.599,
+   3.5572,
+   3.6881
+  ],
+  "median_s": 1.9317,
+  "min_s": 1.8493,
+  "median_rtf": 0.1504,
+  "min_rtf": 0.144,
+  "cpu_per_wall": 1.86,
+  "text": "Da Kometen vor langer Zeit mit der Erde zusammenbreiten, versprechen sich die Wissenschaftler Einblicke, wie Planeten insbesondere die Erde, entstehen."
+ },
+ {
+  "model": "fluid_int8",
+  "clip": "de_de_2",
+  "duration_s": 12.84,
+  "threads": 2,
+  "runs_wall_s": [
+   4.1068,
+   3.8534,
+   3.723
+  ],
+  "runs_cpu_s": [
+   7.5501,
+   7.3533,
+   7.4094
+  ],
+  "median_s": 3.8534,
+  "min_s": 3.723,
+  "median_rtf": 0.3001,
+  "min_rtf": 0.29,
+  "cpu_per_wall": 1.92,
+  "text": "Da Kometen vor langer Zeit mit der Erde zusammenbreiten, versprechen sich die Wissenschaftler Einblicke, wie Planeten, insbesondere die Erde, entstehen."
+ },
+ {
+  "model": "fluid_dyn",
+  "clip": "en_us_1",
+  "duration_s": 12.64,
+  "threads": 2,
+  "runs_wall_s": [
+   1.8084,
+   1.792,
+   1.7077
+  ],
+  "runs_cpu_s": [
+   3.3344,
+   3.3133,
+   3.1173
+  ],
+  "median_s": 1.792,
+  "min_s": 1.7077,
+  "median_rtf": 0.1418,
+  "min_rtf": 0.1351,
+  "cpu_per_wall": 1.85,
+  "text": "Unfortunately, studying traffic flow is difficult because driver behavior cannot be predicted with one hundred percent certainty."
+ },
+ {
+  "model": "stock_int8",
+  "clip": "en_us_1",
+  "duration_s": 12.64,
+  "threads": 2,
+  "runs_wall_s": [
+   1.8772,
+   1.9054,
+   1.9376
+  ],
+  "runs_cpu_s": [
+   3.4615,
+   3.5121,
+   3.5813
+  ],
+  "median_s": 1.9054,
+  "min_s": 1.8772,
+  "median_rtf": 0.1507,
+  "min_rtf": 0.1485,
+  "cpu_per_wall": 1.84,
+  "text": "Unfortunately, studying traffic flow is difficult because driver's behavior cannot be predicted with 100 percent certainty."
+ },
+ {
+  "model": "fluid_int8",
+  "clip": "en_us_1",
+  "duration_s": 12.64,
+  "threads": 2,
+  "runs_wall_s": [
+   3.7753,
+   3.753,
+   3.7235
+  ],
+  "runs_cpu_s": [
+   6.8676,
+   6.8952,
+   6.7982
+  ],
+  "median_s": 3.753,
+  "min_s": 3.7235,
+  "median_rtf": 0.2969,
+  "min_rtf": 0.2946,
+  "cpu_per_wall": 1.83,
+  "text": "Unfortunately, studying traffic flow is difficult because driver behavior cannot be predicted with one hundred percent certainty."
+ },
+ {
+  "model": "fluid_dyn",
+  "clip": "en_us_2",
+  "duration_s": 12.12,
+  "threads": 2,
+  "runs_wall_s": [
+   1.8173,
+   1.7322,
+   1.775
+  ],
+  "runs_cpu_s": [
+   3.2864,
+   3.1823,
+   3.2783
+  ],
+  "median_s": 1.775,
+  "min_s": 1.7322,
+  "median_rtf": 0.1465,
+  "min_rtf": 0.1429,
+  "cpu_per_wall": 1.85,
+  "text": "Current Senator and Argentine First Lady Christina Fernandez de Kirchner announced her presidential candidacy yesterday evening in La Plata, a city 50 km 31 miles away from Buenos Aires."
+ },
+ {
+  "model": "stock_int8",
+  "clip": "en_us_2",
+  "duration_s": 12.12,
+  "threads": 2,
+  "runs_wall_s": [
+   1.937,
+   1.9084,
+   1.9412
+  ],
+  "runs_cpu_s": [
+   3.5671,
+   3.4788,
+   3.58
+  ],
+  "median_s": 1.937,
+  "min_s": 1.9084,
+  "median_rtf": 0.1598,
+  "min_rtf": 0.1575,
+  "cpu_per_wall": 1.84,
+  "text": "Current Senator and Argentina First Lady Christina Fernandez de Kirchner announced her presidential candidacy yesterday evening in La Plata, a city 50 km 31 miles away from Buenos Aires."
+ },
+ {
+  "model": "fluid_int8",
+  "clip": "en_us_2",
+  "duration_s": 12.12,
+  "threads": 2,
+  "runs_wall_s": [
+   4.0167,
+   3.9526,
+   4.0295
+  ],
+  "runs_cpu_s": [
+   7.3945,
+   7.2021,
+   7.3431
+  ],
+  "median_s": 4.0167,
+  "min_s": 3.9526,
+  "median_rtf": 0.3314,
+  "min_rtf": 0.3261,
+  "cpu_per_wall": 1.83,
+  "text": "Current Senator and Argentine First Lady Cristina Fernandez de Kirchner announced her presidential candidacy yesterday evening in La Plata, a city 50 km 31 miles away from Buenos Aires."
+ }
+]

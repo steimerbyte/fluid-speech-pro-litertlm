@@ -16,3 +16,12 @@ work/snapshot/model.safetensors
 work/export/
 work/tmp/
 __pycache__/
+# Arbeitsquellen/Modelle ONNX (nur kuratierte Skripte/Ergebnisse in dynamic-onnx/)
+/onnx/
+/antivokal/
+dynamic-onnx/*.onnx
+dynamic-onnx/tokens.txt
+dynamic-onnx/models/
+dynamic-onnx/fleurs/
+dynamic-onnx/selftest/
+dynamic-onnx/.venv/

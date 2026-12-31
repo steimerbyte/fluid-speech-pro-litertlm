@@ -1,4 +1,15 @@
-# Fluid Speech Pro (Parakeet TDT) für LiteRT-LM
+# Fluid Speech Pro (Parakeet TDT) – LiteRT-LM und ONNX
+
+Zwei Exporte des ASR-Modells **FluidVoice-Labs/fluid-speech-pro** (Revision `46027a3bffc5817ce8f9b29add0a062610134a90`), eines Transformers-`ParakeetForTDT`-Checkpoints (FastConformer-Encoder 24 Layer/1024, TDT-Decoder, 8193 Vokabular, 128 Mel-Bins, 25 europäische Sprachen):
+
+| Export | Release | Format | Ziel |
+|---|---|---|---|
+| **A – LiteRT-LM** | [`v1.0.0`](https://github.com/steimerbyte/fluid-speech-pro-litertlm/releases/tag/v1.0.0) | `fluid-speech-pro_int8_8s.litertlm` (615.506.288 B) | Android `omni_runner`, 8-s-Fenster |
+| **B – ONNX dynamisch int8** | [`v1.1.0`](https://github.com/steimerbyte/fluid-speech-pro-litertlm/releases/tag/v1.1.0) | 4-Dateien-Ordner: `encoder/decoder/joiner.int8.onnx` + `tokens.txt` | `sherpa-onnx` / Anti-Vocale |
+
+---
+
+# Teil A: LiteRT-LM (v1.0.0)
 
 LiteRT-LM-Bundle des ASR-Modells **FluidVoice-Labs/fluid-speech-pro** (Revision `46027a3bffc5817ce8f9b29add0a062610134a90`), eines Transformers-`ParakeetForTDT`-Checkpoints (FastConformer-Encoder 24 Layer/1024, TDT-Decoder, 8193 Vokabular, 128 Mel-Bins, 25 europäische Sprachen).
 
@@ -51,3 +62,49 @@ Nutzung:
 - **8-s-Fenster** (`input_milliseconds: 8000`, 800 Mel-Frames, 100 Encoder-Frames); Padding am Fensterende wird per Null-Suffix erkannt.
 - **Kein `clean_mode`** (editierter Text ohne Wiederholungen/Füllwörter) und keine Timestamps — beides bietet nur der NeMo-Checkpoint über `fluid_speech.py`.
 - Es liegen die **Transformers-Gewichte** zugrunde; der kleine Zusatzblock des NeMo-Modells ist nicht enthalten. Dekodiert wird greedy (TDT), nicht mit Beam Search.
+
+---
+
+# Teil B: ONNX dynamisch int8 (v1.1.0)
+
+Fluid Speech Pro als **dynamisch int8-quantisierter ONNX-Ordner** (`fluid_dyn`) für `sherpa-onnx` / Anti-Vocale. Quelle: HF `FluidVoice-Labs/fluid-speech-pro-onnx` (Rev. `fa588e9f…`, CC BY 4.0). Quantisierung mit `onnxruntime.quantization.quantize_dynamic` (`QuantType.QUInt8`, `MatMul`+`Conv`): Encoder 196× `DynamicQuantizeLinear` + 219× `MatMulInteger` + 48× `ConvInteger` (nur Pointwise-Convs; 30 Depthwise-/Subsampling-Convs bleiben fp32), 0× `MatMulNBits`; Decoder 2× `DynamicQuantizedLSTM`; Joiner 3× `DynamicQuantizeLinear`/`MatMulInteger`. Encoder-Metadaten: `model_type=nemo_transducer`, `feat_dim=128`, `vocab_size=8192`, `subsampling_factor=8`, `pred_hidden=640`, `pred_rnn_layers=2`, `normalize_type=per_feature`.
+
+## Download / GitHub Release `v1.1.0`
+
+Release: [`v1.1.0`](https://github.com/steimerbyte/fluid-speech-pro-litertlm/releases/tag/v1.1.0). Die 4 Modelldateien bilden einen self-contained Ordner (externe Gewichte eingebettet, `onnx.checker` OK):
+
+| Asset | Größe (Bytes) | SHA-256 | Download |
+|---|---:|---|---|
+| `encoder.int8.onnx` | 655.505.348 | `23166fa896eaae2d35f9ef07ffd7ceb557d7da34b3d5ab07820faac3aaf4b530` | [encoder.int8.onnx](https://github.com/steimerbyte/fluid-speech-pro-litertlm/releases/download/v1.1.0/encoder.int8.onnx) |
+| `decoder.int8.onnx` | 11.845.274 | `09e73f5ef2f6e7829972e8a6ad16f64133eec22fb4130be92df4830921188967` | [decoder.int8.onnx](https://github.com/steimerbyte/fluid-speech-pro-litertlm/releases/download/v1.1.0/decoder.int8.onnx) |
+| `joiner.int8.onnx` | 6.355.280 | `577cd3b4cc5257dcbc7b1c6645b896dfaba54ea7df429d76a954366c3dd3f411` | [joiner.int8.onnx](https://github.com/steimerbyte/fluid-speech-pro-litertlm/releases/download/v1.1.0/joiner.int8.onnx) |
+| `tokens.txt` | 93.939 | `d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d` | [tokens.txt](https://github.com/steimerbyte/fluid-speech-pro-litertlm/releases/download/v1.1.0/tokens.txt) |
+| `sha256sums-dyn.txt` | – | – | [sha256sums-dyn.txt](https://github.com/steimerbyte/fluid-speech-pro-litertlm/releases/download/v1.1.0/sha256sums-dyn.txt) (Prüfsummen der 4 Dateien; `sha256sum -c sha256sums-dyn.txt`) |
+
+Einbau in Anti-Vocale: die 4 Dateien in einen Ordner legen und per SAF importieren (Familie **Transducer**) — dasselbe Schema wie beim bisherigen ONNX-Ordner, nur Ordner austauschen. Details: [`dynamic-onnx/README.md`](dynamic-onnx/README.md).
+
+## Speed (Laptop i5-1335U, `sherpa-onnx` 2.0.4, 2 Threads, interleaved, Median)
+
+| Modell | Mittel (4 Clips) | RTF | Relativ |
+|---|---:|---:|---|
+| **`fluid_dyn`** (dieser Export) | **2,113 s** | 0,137 | **0,92×** vs. `stock_int8` (≈ 8 % schneller), **0,475×** vs. weight-only (≈ 2,11× schneller) |
+| `stock_int8` | 2,293 s | 0,148 | 1,00× |
+| `fluid_int8` (weight-only, Quelle) | 4,452 s | 0,292 | 1,94× |
+
+Messung: `taskset -c 0,2`, 1 Warmup + 3 Läufe; Per-Clip-Werte und Rohdaten in [`dynamic-onnx/README.md`](dynamic-onnx/README.md) und [`dynamic-onnx/results_dyn_t2.json`](dynamic-onnx/results_dyn_t2.json).
+
+## WER-Präzision (FLEURS, 200 Clips, 25 Sprachen, 2297 s Audio, 2 Threads, greedy)
+
+| Modell | Ref-Wörter | Edits | Mikro-WER | Leere Hyps | Decode |
+|---|---:|---:|---:|---:|---:|
+| **`fluid_dyn`** | 4237 | 507 | **11,97 %** | 0 | 270,9 s |
+| `stock_int8` | 4237 | 555 | 13,10 % | 0 | 269,6 s |
+
+Delta **−1,13 pp** (95 %-KI [−2,22; −0,09] pp, paired Bootstrap 1000×, Seed 123), Clips besser/gleich/schlechter **62/98/40**; größte Sprachdeltas `sl_si` −10,29 pp, `el_gr` +8,29 pp, `et_ee` −8,00 pp. **Kurz-Fazit:** `fluid_dyn` ist über alle 25 Sprachen etwas genauer als Stock-int8 und ~8 % schneller; einzelne Sprachen kippen in beide Richtungen. Selbsttest 4 `verify/`-Clips: 3,26 % (fluid_dyn) vs. 8,70 % (stock_int8) vs. 2,17 % (fluid_wo), 92 Ref-Wörter.
+
+Vollständige 25-Sprachen-Tabelle: [`dynamic-onnx/results_wer_table.md`](dynamic-onnx/results_wer_table.md). Eval-Skript, Manifeste, Transkripte und Reproduktionsbefehle: [`dynamic-onnx/README.md`](dynamic-onnx/README.md).
+
+## Lizenz und Attribution (beide Exporte)
+
+- Modell-Lizenz: **CC BY 4.0** (`LICENSE` und `NOTICE` im Root).
+- Attribution: **„Fluid Speech Pro by FluidVoice. Built on NVIDIA Parakeet TDT 0.6B v3 and Moondream Parakeet Ultra.“** (Parakeet TDT 0.6B v3: NVIDIA Corporation, CC BY 4.0; Moondream Parakeet Ultra: Moondream, CC BY 4.0).
