@@ -77,6 +77,17 @@ Die Architektur ist praktisch identisch mit Stock; der Unterschied liegt im Quan
 - **Selftest (4 `verify/`-Clips, 92 Ref-Wörter):** `fluid_dyn` 3,26 %, `stock_int8` 8,70 %, `fluid_wo` 2,17 % (Mikro-WER).
 - Vollständige 25-Sprachen-Tabelle: [`results_wer_table.md`](results_wer_table.md); Rohdaten: [`results_wer_summary.json`](results_wer_summary.json), [`transcripts_fluid_dyn.jsonl`](transcripts_fluid_dyn.jsonl), [`transcripts_stock_int8.jsonl`](transcripts_stock_int8.jsonl).
 
+## Deutsch-Test (FLEURS de_de, 200 Clips)
+
+FLEURS `de_de` test, erste 200 Clips (`de_de_0000`..`de_de_0199`), 4.471 Ref-Wörter, 2.817,9 s Audio, `sherpa-onnx` 2.0.4, 2 Threads, greedy; Normalisierung wie in `eval_wer.py`.
+
+| Modell | Edits/Ref-Wörter | Mikro-WER | Makro-WER | Clip-WER Median |
+|---|---:|---:|---:|---:|
+| **`fluid_dyn`** | 196 / 4471 | **4,3838 %** | 4,6648 % | 0,00 % |
+| **Stock Parakeet TDT 0.6B v3 int8** (`stock_int8`) | 221 / 4471 | 4,9430 % | 5,1801 % | 3,67 % |
+
+Delta **−0,56 pp** (95 %-KI [−1,15; 0,00] pp, paired Bootstrap 1000×, Seed 123), Clips besser/gleich/schlechter **45/131/24** (Edits), fehlerfreie Clips 104 vs. 92. Vollständige Tabelle, Top-5-Fehlerclips, Längen-Buckets, Transkripte, Manifest und Rohdaten: [`german-eval/README.md`](german-eval/README.md).
+
 ## Reproduktion
 
 Layout in diesem Ordner: Modell (Release `v1.1.0`) als `encoder.int8.onnx`, `decoder.int8.onnx`, `joiner.int8.onnx`, `tokens.txt` direkt in `dynamic-onnx/`; optionale Vergleichsmodelle unter `dynamic-onnx/models/<name>/` (`stock_int8`, `fluid_wo`, `fluid_fp32`). Python-Umgebung mit `sherpa-onnx==2.0.4`, `numpy`, `soundfile` (im Arbeits-Repo `onnx/.venv/`).
@@ -110,6 +121,7 @@ Optionen `eval_wer.py`: `--model {fluid_dyn,stock_int8,fluid_wo,all}` (auch mehr
 | [`transcripts_fluid_dyn.jsonl`](transcripts_fluid_dyn.jsonl), [`transcripts_stock_int8.jsonl`](transcripts_stock_int8.jsonl) | Referenzen + Hypothesen je Clip |
 | [`manifest.md`](manifest.md), [`manifest.jsonl`](manifest.jsonl), [`test_manifest.jsonl`](test_manifest.jsonl) | Korpusbeschreibung, Clip-/Ref-Liste, 4-Clip-Selbsttest |
 | [`bench_dyn.py`](bench_dyn.py), [`results_dyn_t2.json`](results_dyn_t2.json) | Tempo-Benchmark + Rohdaten |
+| [`german-eval/`](german-eval/README.md) | Deutsch-Test FLEURS `de_de` (200 Clips): Summary, Tabelle, Transkripte, Manifest |
 
 ## Lizenz und Attribution
 

@@ -98,11 +98,22 @@ Messung: `taskset -c 0,2`, 1 Warmup + 3 Läufe; Per-Clip-Werte und Rohdaten in [
 | Modell | Ref-Wörter | Edits | Mikro-WER | Leere Hyps | Decode |
 |---|---:|---:|---:|---:|---:|
 | **`fluid_dyn`** | 4237 | 507 | **11,97 %** | 0 | 270,9 s |
-| `stock_int8` | 4237 | 555 | 13,10 % | 0 | 269,6 s |
+| **Stock Parakeet TDT 0.6B v3 int8** (`stock_int8`) | 4237 | 555 | 13,10 % | 0 | 269,6 s |
 
 Delta **−1,13 pp** (95 %-KI [−2,22; −0,09] pp, paired Bootstrap 1000×, Seed 123), Clips besser/gleich/schlechter **62/98/40**; größte Sprachdeltas `sl_si` −10,29 pp, `el_gr` +8,29 pp, `et_ee` −8,00 pp. **Kurz-Fazit:** `fluid_dyn` ist über alle 25 Sprachen etwas genauer als Stock-int8 und ~8 % schneller; einzelne Sprachen kippen in beide Richtungen. Selbsttest 4 `verify/`-Clips: 3,26 % (fluid_dyn) vs. 8,70 % (stock_int8) vs. 2,17 % (fluid_wo), 92 Ref-Wörter.
 
 Vollständige 25-Sprachen-Tabelle: [`dynamic-onnx/results_wer_table.md`](dynamic-onnx/results_wer_table.md). Eval-Skript, Manifeste, Transkripte und Reproduktionsbefehle: [`dynamic-onnx/README.md`](dynamic-onnx/README.md).
+
+## Deutsch-Test (FLEURS de_de, 200 Clips)
+
+FLEURS `de_de` test, erste 200 Clips, 4.471 Ref-Wörter, 2.817,9 s Audio, `sherpa-onnx` 2.0.4, 2 Threads, greedy; Normalisierung wie oben. 200-Clip-Test zur Absicherung der 8 de_de-Clips aus dem 25-Sprachen-Set.
+
+| Modell | Edits/Ref-Wörter | Mikro-WER | Makro-WER | Clip-WER Median |
+|---|---:|---:|---:|---:|
+| **`fluid_dyn`** | 196 / 4471 | **4,3838 %** | 4,6648 % | 0,00 % |
+| **Stock Parakeet TDT 0.6B v3 int8** (`stock_int8`) | 221 / 4471 | 4,9430 % | 5,1801 % | 3,67 % |
+
+Delta **−0,56 pp** (95 %-KI [−1,15; 0,00] pp, paired Bootstrap 1000×, Seed 123), Clips besser/gleich/schlechter **45/131/24** (Edits); `fluid_dyn` 104/200 fehlerfreie Clips, `stock_int8` 92/200. Details, Top-5-Fehlerclips, Längen-Buckets, Transkripte und Rohdaten: [`dynamic-onnx/german-eval/README.md`](dynamic-onnx/german-eval/README.md).
 
 ## Lizenz und Attribution (beide Exporte)
 
