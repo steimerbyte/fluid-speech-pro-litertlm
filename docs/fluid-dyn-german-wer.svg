@@ -1,0 +1,182 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 814" width="960" height="814" role="img">
+  <title>Fluid Speech Pro ONNX dyn (fluid_dyn) vs. Stock Parakeet TDT 0.6B v3 int8 – FLEURS de_de</title>
+  <desc>Deutsch-Deep-Dive: 200 FLEURS-de_de-Clips. Fluid Speech Pro ONNX dyn (fluid_dyn) erreicht 4,38 % Mikro-WER und 4,66 % Makro-WER (196 Edits), Stock Parakeet TDT 0.6B v3 int8 4,94 % Mikro-WER und 5,18 % Makro-WER (221 Edits) bei 4.471 Referenzwörtern. Delta -0,56 Prozentpunkte, 95 %-KI [-1,15; 0,00] pp. Clipweise besser/gleich/schlechter: 45/131/24. Verteilung der Clip-WER je Bin.</desc>
+  <style>
+    :root {
+      --fg: #1f2328;
+      --muted: #59636e;
+      --border: #d1d9e0;
+      --surface: #f6f8fa;
+      --accent: #0969da;
+      --success: #1a7f37;
+      --warning: #9a6700;
+      --error: #cf222e;
+      --c1: #57606a;
+      --c2: #8250df;
+      --c3: #bf8700;
+      --c4: #1b7c83;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fg: #e6edf3;
+        --muted: #9198a1;
+        --border: #30363d;
+        --surface: #161b22;
+        --accent: #4493f8;
+        --success: #3fb950;
+        --warning: #d29922;
+        --error: #f85149;
+        --c1: #8b949e;
+        --c2: #a371f7;
+        --c3: #d29922;
+        --c4: #39c5cf;
+      }
+    }
+    text { font-family: ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: var(--fg); }
+    .ttl { font-size: 20px; font-weight: 700; }
+    .h2 { font-size: 16px; font-weight: 700; }
+    .big { font-size: 34px; font-weight: 700; }
+    .stat { font-size: 20px; font-weight: 700; }
+    .md { font-size: 14px; }
+    .sm { font-size: 13px; }
+    .xs { font-size: 12px; }
+    .b { font-weight: 700; }
+    .muted { fill: var(--muted); }
+    .accent { fill: var(--accent); }
+    .success { fill: var(--success); }
+    .err { fill: var(--error); }
+    .c1 { fill: var(--c1); }
+  </style>
+
+  <!-- Kopf -->
+  <text x="24" y="36" class="ttl">Fluid Speech Pro ONNX dyn (fluid_dyn) vs. Stock Parakeet TDT 0.6B v3 int8</text>
+  <rect x="812" y="16" width="124" height="28" rx="14" fill="none" stroke="var(--border)"/>
+  <text x="874" y="35" text-anchor="middle" class="sm b muted">FLEURS de_de</text>
+  <text x="24" y="62" class="md muted">FLEURS de_de · 200 Clips · 47,0 min Audio (2.817,9 s) · 4.471 Referenzwörter · greedy · 2 Threads</text>
+
+  <!-- KPI-Karten -->
+  <rect x="24" y="80" width="444" height="156" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+  <rect x="48" y="94" width="12" height="12" rx="3" fill="var(--accent)"/>
+  <text x="68" y="106" class="md b">Fluid Speech Pro ONNX dyn (fluid_dyn)</text>
+  <text x="48" y="134" class="sm muted">Mikro-WER</text>
+  <text x="48" y="178" class="big accent">4,38 %</text>
+  <text x="48" y="210" class="sm muted">Makro-WER 4,66 %</text>
+  <text x="444" y="210" text-anchor="end" class="sm muted">196 Edits / 4.471 Wörter</text>
+
+  <rect x="492" y="80" width="444" height="156" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+  <rect x="516" y="94" width="12" height="12" rx="3" fill="var(--c1)"/>
+  <text x="536" y="106" class="md b">Stock Parakeet TDT 0.6B v3 int8</text>
+  <text x="516" y="134" class="sm muted">Mikro-WER</text>
+  <text x="516" y="178" class="big c1">4,94 %</text>
+  <text x="516" y="210" class="sm muted">Makro-WER 5,18 %</text>
+  <text x="912" y="210" text-anchor="end" class="sm muted">221 Edits / 4.471 Wörter</text>
+
+  <!-- WER-Balken -->
+  <rect x="24" y="252" width="912" height="216" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="48" y="278" class="h2">WER im Vergleich (Skala 0–6 %)</text>
+  <rect x="632" y="258" width="280" height="30" rx="15" fill="none" stroke="var(--success)"/>
+  <text x="772" y="278" text-anchor="middle" class="md b success">Δ −0,56 pp · 95 %-KI [−1,15; 0,00]</text>
+
+  <line x1="360" y1="306" x2="360" y2="434" stroke="var(--border)" stroke-dasharray="3 4"/>
+  <line x1="520" y1="306" x2="520" y2="434" stroke="var(--border)" stroke-dasharray="3 4"/>
+  <line x1="680" y1="306" x2="680" y2="434" stroke="var(--border)" stroke-dasharray="3 4"/>
+  <line x1="840" y1="306" x2="840" y2="434" stroke="var(--border)" stroke-dasharray="3 4"/>
+  <line x1="360" y1="434" x2="840" y2="434" stroke="var(--border)"/>
+  <text x="360" y="452" text-anchor="middle" class="sm muted">0 %</text>
+  <text x="520" y="452" text-anchor="middle" class="sm muted">2 %</text>
+  <text x="680" y="452" text-anchor="middle" class="sm muted">4 %</text>
+  <text x="840" y="452" text-anchor="middle" class="sm muted">6 %</text>
+
+  <text x="48" y="304" class="md b">Mikro-WER</text>
+  <text x="136" y="304" class="sm muted">196 vs. 221 Edits / 4.471 Referenzwörter</text>
+
+  <text x="48" y="323" class="sm">Fluid Speech Pro ONNX dyn (fluid_dyn)</text>
+  <rect x="360" y="310" width="350.7" height="18" rx="4" fill="var(--accent)"/>
+  <text x="718.7" y="324" class="md b accent">4,38 %</text>
+
+  <text x="48" y="345" class="sm c1">Stock Parakeet TDT 0.6B v3 int8</text>
+  <rect x="360" y="332" width="395.4" height="18" rx="4" fill="var(--c1)"/>
+  <text x="763.4" y="346" class="md b c1">4,94 %</text>
+
+  <text x="48" y="380" class="md b">Makro-WER</text>
+  <text x="136" y="380" class="sm muted">Clip-Mittel über 200 Clips</text>
+
+  <text x="48" y="399" class="sm">Fluid Speech Pro ONNX dyn (fluid_dyn)</text>
+  <rect x="360" y="386" width="373.2" height="18" rx="4" fill="var(--accent)"/>
+  <text x="741.2" y="400" class="md b accent">4,66 %</text>
+
+  <text x="48" y="421" class="sm c1">Stock Parakeet TDT 0.6B v3 int8</text>
+  <rect x="360" y="408" width="414.4" height="18" rx="4" fill="var(--c1)"/>
+  <text x="782.4" y="422" class="md b c1">5,18 %</text>
+
+  <!-- Clipvergleich -->
+  <rect x="24" y="484" width="500" height="272" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="48" y="512" class="h2">Clipvergleich (200 Clips)</text>
+  <text x="48" y="532" class="sm b accent">Fluid Speech Pro ONNX dyn (fluid_dyn)</text>
+  <text x="48" y="550" class="sm muted">vs. Stock Parakeet TDT 0.6B v3 int8</text>
+  <text x="48" y="582" class="sm muted">Δ Mikro-WER · 95 %-KI [−1,15; 0,00] pp</text>
+  <text x="48" y="616" class="big success">−0,56 pp</text>
+
+  <path d="M54,634 H149.7 V658 H54 A6,6 0 0 1 48,652 V640 A6,6 0 0 1 54,634 Z" fill="var(--success)"/>
+  <rect x="149.7" y="634" width="296.06" height="24" fill="var(--c1)"/>
+  <path d="M445.76,634 H494 A6,6 0 0 1 500,640 V652 A6,6 0 0 1 494,658 H445.76 Z" fill="var(--error)"/>
+
+  <text x="48" y="690" class="stat success">45</text>
+  <text x="48" y="708" class="sm muted">besser · 22,5 %</text>
+  <text x="200" y="690" class="stat">131</text>
+  <text x="200" y="708" class="sm muted">gleich · 65,5 %</text>
+  <text x="352" y="690" class="stat err">24</text>
+  <text x="352" y="708" class="sm muted">schlechter · 12,0 %</text>
+  <text x="48" y="734" class="sm muted">Median Clip-WER: 0,0 % vs. 3,67 %</text>
+
+  <!-- Clip-WER-Verteilung -->
+  <rect x="540" y="484" width="396" height="272" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="564" y="512" class="h2">Clip-WER-Verteilung (Anzahl Clips)</text>
+  <rect x="564" y="524" width="12" height="12" rx="3" fill="var(--accent)"/>
+  <text x="582" y="536" class="sm">Fluid Speech Pro ONNX dyn (fluid_dyn)</text>
+  <rect x="564" y="546" width="12" height="12" rx="3" fill="var(--c1)"/>
+  <text x="582" y="558" class="sm c1">Stock Parakeet TDT 0.6B v3 int8</text>
+
+  <line x1="584" y1="608" x2="912" y2="608" stroke="var(--border)" stroke-dasharray="3 4"/>
+  <line x1="584" y1="658" x2="912" y2="658" stroke="var(--border)" stroke-dasharray="3 4"/>
+  <line x1="584" y1="708" x2="912" y2="708" stroke="var(--border)"/>
+  <text x="578" y="612" text-anchor="end" class="xs muted">100</text>
+  <text x="578" y="662" text-anchor="end" class="xs muted">50</text>
+  <text x="578" y="712" text-anchor="end" class="xs muted">0</text>
+
+  <!-- Bin 0 %: fluid 104, stock 92 -->
+  <rect x="593.8" y="604" width="20" height="104" rx="3" fill="var(--accent)"/>
+  <rect x="619.8" y="616" width="20" height="92" rx="3" fill="var(--c1)"/>
+  <text x="603.8" y="599" text-anchor="middle" class="xs b">104</text>
+  <text x="629.8" y="611" text-anchor="middle" class="xs b c1">92</text>
+  <!-- Bin 0–5 %: fluid 25, stock 29 -->
+  <rect x="659.4" y="683" width="20" height="25" rx="3" fill="var(--accent)"/>
+  <rect x="685.4" y="679" width="20" height="29" rx="3" fill="var(--c1)"/>
+  <text x="669.4" y="678" text-anchor="middle" class="xs b">25</text>
+  <text x="695.4" y="674" text-anchor="middle" class="xs b c1">29</text>
+  <!-- Bin 5–10 %: fluid 40, stock 43 -->
+  <rect x="725.0" y="668" width="20" height="40" rx="3" fill="var(--accent)"/>
+  <rect x="751.0" y="665" width="20" height="43" rx="3" fill="var(--c1)"/>
+  <text x="735.0" y="663" text-anchor="middle" class="xs b">40</text>
+  <text x="761.0" y="660" text-anchor="middle" class="xs b c1">43</text>
+  <!-- Bin 10–20 %: fluid 23, stock 29 -->
+  <rect x="790.6" y="685" width="20" height="23" rx="3" fill="var(--accent)"/>
+  <rect x="816.6" y="679" width="20" height="29" rx="3" fill="var(--c1)"/>
+  <text x="800.6" y="680" text-anchor="middle" class="xs b">23</text>
+  <text x="826.6" y="674" text-anchor="middle" class="xs b c1">29</text>
+  <!-- Bin >20 %: fluid 8, stock 7 -->
+  <rect x="856.2" y="700" width="20" height="8" rx="3" fill="var(--accent)"/>
+  <rect x="882.2" y="701" width="20" height="7" rx="3" fill="var(--c1)"/>
+  <text x="866.2" y="695" text-anchor="middle" class="xs b">8</text>
+  <text x="892.2" y="696" text-anchor="middle" class="xs b c1">7</text>
+
+  <text x="616.8" y="730" text-anchor="middle" class="sm muted">0 %</text>
+  <text x="682.4" y="730" text-anchor="middle" class="sm muted">0–5 %</text>
+  <text x="748.0" y="730" text-anchor="middle" class="sm muted">5–10 %</text>
+  <text x="813.6" y="730" text-anchor="middle" class="sm muted">10–20 %</text>
+  <text x="879.2" y="730" text-anchor="middle" class="sm muted">&gt;20 %</text>
+
+  <!-- Fußnote -->
+  <text x="24" y="778" class="xs muted">200 FLEURS-de_de-Clips · 47,0 min Audio (2.817,9 s) · 4.471 Referenzwörter · 2 Threads · greedy (sherpa-onnx 2.0.4)</text>
+  <text x="24" y="796" class="xs muted">Δ = Fluid Speech Pro ONNX dyn (fluid_dyn) − Stock Parakeet TDT 0.6B v3 int8 (Mikro-WER, pp) · 95 %-KI: paired Bootstrap 1000×, Seed 123</text>
+</svg>

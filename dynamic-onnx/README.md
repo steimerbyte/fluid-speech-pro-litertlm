@@ -4,6 +4,8 @@ ONNX-Export von **FluidVoice-Labs/fluid-speech-pro** (Parakeet-TDT 0.63B, FastCo
 
 Quelle: HF `FluidVoice-Labs/fluid-speech-pro-onnx` (Rev. `fa588e9f…`, CC BY 4.0). Attribution: **„Fluid Speech Pro by FluidVoice. Built on NVIDIA Parakeet TDT 0.6B v3 and Moondream Parakeet Ultra.“** (Parakeet TDT 0.6B v3: NVIDIA Corporation, CC BY 4.0; Moondream Parakeet Ultra: Moondream, CC BY 4.0).
 
+Grafik-Überblick (Tempo + WER, `fluid_dyn` vs. Stock Parakeet TDT 0.6B v3 int8): [`../docs/fluid-dyn-results-overview.svg`](../docs/fluid-dyn-results-overview.svg).
+
 ## Quantisierung
 
 `onnxruntime.quantization.quantize_dynamic` mit `weight_type=QuantType.QUInt8`, `op_types_to_quantize=['MatMul', 'Conv']` auf den fp32-ONNX-Dateien (externe `.data`-Gewichte vorher eingebettet):
@@ -86,7 +88,7 @@ FLEURS `de_de` test, erste 200 Clips (`de_de_0000`..`de_de_0199`), 4.471 Ref-Wö
 | **`fluid_dyn`** | 196 / 4471 | **4,3838 %** | 4,6648 % | 0,00 % |
 | **Stock Parakeet TDT 0.6B v3 int8** (`stock_int8`) | 221 / 4471 | 4,9430 % | 5,1801 % | 3,67 % |
 
-Delta **−0,56 pp** (95 %-KI [−1,15; 0,00] pp, paired Bootstrap 1000×, Seed 123), Clips besser/gleich/schlechter **45/131/24** (Edits), fehlerfreie Clips 104 vs. 92. Vollständige Tabelle, Top-5-Fehlerclips, Längen-Buckets, Transkripte, Manifest und Rohdaten: [`german-eval/README.md`](german-eval/README.md).
+Delta **−0,56 pp** (95 %-KI [−1,15; 0,00] pp, paired Bootstrap 1000×, Seed 123), Clips besser/gleich/schlechter **45/131/24** (Edits), fehlerfreie Clips 104 vs. 92. Vollständige Tabelle, Top-5-Fehlerclips, Längen-Buckets, Transkripte, Manifest und Rohdaten: [`german-eval/README.md`](german-eval/README.md). Grafik: [`../docs/fluid-dyn-german-wer.svg`](../docs/fluid-dyn-german-wer.svg).
 
 ## Reproduktion
 

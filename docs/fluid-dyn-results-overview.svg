@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 724" width="960" height="724" role="img">
+  <title>Fluid Speech Pro ONNX dyn (fluid_dyn) vs. Stock Parakeet TDT 0.6B v3 int8 – Ergebnisübersicht Release v1.1.0</title>
+  <desc>Gesamtübersicht Release v1.1.0: Speed (2,113 s vs. 2,293 s vs. 4,452 s weight-only), Genauigkeit über 25 Sprachen (11,97 % vs. 13,10 % Mikro-WER, Delta -1,13 pp, 95 %-KI [-2,22; -0,09], 62/98/40) und Deutsch (4,38 % vs. 4,94 %, Delta -0,56 pp, 95 %-KI [-1,15; 0,00], 45/131/24). Dynamisch int8 (QUInt8) mit echten int8-Kernen statt MatMulNBits-Dequant.</desc>
+  <style>
+    :root {
+      --fg: #1f2328;
+      --muted: #59636e;
+      --border: #d1d9e0;
+      --surface: #f6f8fa;
+      --accent: #0969da;
+      --success: #1a7f37;
+      --warning: #9a6700;
+      --error: #cf222e;
+      --c1: #57606a;
+      --c2: #8250df;
+      --c3: #9a6700;
+      --c4: #1b7c83;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --fg: #e6edf3;
+        --muted: #9198a1;
+        --border: #30363d;
+        --surface: #161b22;
+        --accent: #4493f8;
+        --success: #3fb950;
+        --warning: #d29922;
+        --error: #f85149;
+        --c1: #8b949e;
+        --c2: #a371f7;
+        --c3: #d29922;
+        --c4: #39c5cf;
+      }
+    }
+    text { font-family: ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; fill: var(--fg); }
+    .ttl { font-size: 20px; font-weight: 700; }
+    .h2 { font-size: 16px; font-weight: 700; }
+    .md { font-size: 14px; }
+    .sm { font-size: 13px; }
+    .xs { font-size: 12px; }
+    .b { font-weight: 700; }
+    .muted { fill: var(--muted); }
+    .accent { fill: var(--accent); }
+    .success { fill: var(--success); }
+    .c1 { fill: var(--c1); }
+    .c3 { fill: var(--c3); }
+  </style>
+
+  <!-- Kopf -->
+  <text x="24" y="36" class="ttl">Fluid Speech Pro ONNX dyn (fluid_dyn) vs. Stock Parakeet TDT 0.6B v3 int8</text>
+  <rect x="790" y="16" width="146" height="28" rx="14" fill="none" stroke="var(--border)"/>
+  <text x="863" y="35" text-anchor="middle" class="sm b muted">Release v1.1.0</text>
+  <text x="24" y="62" class="md muted">Ergebnisübersicht · Speed, Genauigkeit (25 Sprachen + Deutsch), Quantisierung · sherpa-onnx 2.0.4 · 2 Threads · 2026-12-31</text>
+
+  <!-- Speed -->
+  <rect x="24" y="80" width="912" height="224" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="48" y="110" class="h2">Speed: Median-Laufzeit pro Clip (niedriger = schneller)</text>
+  <text x="912" y="110" text-anchor="end" class="sm muted">Laptop i5-1335U · sherpa-onnx 2.0.4 · 2 Threads · 4 FLEURS-Clips</text>
+
+  <line x1="380" y1="138" x2="380" y2="240" stroke="var(--border)" stroke-dasharray="3 4"/>
+  <line x1="452" y1="138" x2="452" y2="240" stroke="var(--border)" stroke-dasharray="3 4"/>
+  <line x1="524" y1="138" x2="524" y2="240" stroke="var(--border)" stroke-dasharray="3 4"/>
+  <line x1="596" y1="138" x2="596" y2="240" stroke="var(--border)" stroke-dasharray="3 4"/>
+  <line x1="668" y1="138" x2="668" y2="240" stroke="var(--border)" stroke-dasharray="3 4"/>
+  <line x1="740" y1="138" x2="740" y2="240" stroke="var(--border)" stroke-dasharray="3 4"/>
+  <line x1="380" y1="240" x2="740" y2="240" stroke="var(--border)"/>
+  <text x="380" y="258" text-anchor="middle" class="sm muted">0</text>
+  <text x="452" y="258" text-anchor="middle" class="sm muted">1</text>
+  <text x="524" y="258" text-anchor="middle" class="sm muted">2</text>
+  <text x="596" y="258" text-anchor="middle" class="sm muted">3</text>
+  <text x="668" y="258" text-anchor="middle" class="sm muted">4</text>
+  <text x="740" y="258" text-anchor="middle" class="sm muted">5 s</text>
+
+  <text x="48" y="161" class="md">Fluid Speech Pro ONNX weight-only (fluid_int8)</text>
+  <rect x="380" y="146" width="320.5" height="20" rx="4" fill="var(--c3)"/>
+  <text x="708.5" y="161" class="md b c3">4,452 s · RTF 0,292</text>
+
+  <text x="48" y="193" class="md">Stock Parakeet TDT 0.6B v3 int8</text>
+  <rect x="380" y="178" width="165.1" height="20" rx="4" fill="var(--c1)"/>
+  <text x="553.1" y="193" class="md b c1">2,293 s · RTF 0,148</text>
+
+  <text x="48" y="225" class="md b accent">Fluid Speech Pro ONNX dyn (fluid_dyn)</text>
+  <rect x="380" y="210" width="152.1" height="20" rx="4" fill="var(--accent)"/>
+  <text x="540.1" y="225" class="md b accent">2,113 s · RTF 0,137</text>
+
+  <text x="48" y="286" class="md b success">2,11× schneller als Fluid Speech Pro ONNX weight-only</text>
+  <text x="912" y="286" text-anchor="end" class="md b success">≈ 8 % schneller als Stock (0,92× Laufzeit)</text>
+
+  <!-- Genauigkeit: 25 Sprachen -->
+  <rect x="24" y="320" width="492" height="232" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="48" y="348" class="h2">Genauigkeit: 25 Sprachen (FLEURS)</text>
+  <text x="48" y="368" class="sm muted">FLEURS · 200 Clips · 4.237 Referenzwörter · 2.297 s Audio</text>
+
+  <line x1="48" y1="400" x2="48" y2="476" stroke="var(--border)" stroke-dasharray="3 4"/>
+  <line x1="154.7" y1="400" x2="154.7" y2="476" stroke="var(--border)" stroke-dasharray="3 4"/>
+  <line x1="261.3" y1="400" x2="261.3" y2="476" stroke="var(--border)" stroke-dasharray="3 4"/>
+  <line x1="368" y1="400" x2="368" y2="476" stroke="var(--border)" stroke-dasharray="3 4"/>
+  <line x1="48" y1="476" x2="368" y2="476" stroke="var(--border)"/>
+
+  <text x="48" y="396" class="sm b accent">Fluid Speech Pro ONNX dyn (fluid_dyn)</text>
+  <text x="492" y="396" text-anchor="end" class="sm muted">507 Edits</text>
+  <rect x="48" y="404" width="255.3" height="20" rx="4" fill="var(--accent)"/>
+  <rect x="307" y="403" width="56" height="22" fill="var(--surface)"/>
+  <text x="311.3" y="419" class="md b accent">11,97 %</text>
+
+  <text x="48" y="440" class="sm b c1">Stock Parakeet TDT 0.6B v3 int8</text>
+  <text x="492" y="440" text-anchor="end" class="sm muted">555 Edits</text>
+  <rect x="48" y="448" width="279.4" height="20" rx="4" fill="var(--c1)"/>
+  <rect x="331" y="447" width="62" height="22" fill="var(--surface)"/>
+  <text x="335.4" y="463" class="md b c1">13,10 %</text>
+
+  <text x="48" y="494" text-anchor="middle" class="sm muted">0 %</text>
+  <text x="154.7" y="494" text-anchor="middle" class="sm muted">5 %</text>
+  <text x="261.3" y="494" text-anchor="middle" class="sm muted">10 %</text>
+  <text x="368" y="494" text-anchor="middle" class="sm muted">15 %</text>
+  <text x="48" y="516" class="md b success">Δ −1,13 pp · 95 %-KI [−2,22; −0,09]</text>
+  <text x="48" y="536" class="sm muted">Clips besser / gleich / schlechter: 62 / 98 / 40</text>
+
+  <!-- Genauigkeit: Deutsch -->
+  <rect x="540" y="320" width="396" height="232" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="564" y="348" class="h2">Genauigkeit: Deutsch (FLEURS de_de)</text>
+  <text x="564" y="368" class="sm muted">200 Clips · 4.471 Referenzwörter · 47,0 min Audio</text>
+
+  <line x1="564" y1="400" x2="564" y2="476" stroke="var(--border)" stroke-dasharray="3 4"/>
+  <line x1="657.3" y1="400" x2="657.3" y2="476" stroke="var(--border)" stroke-dasharray="3 4"/>
+  <line x1="750.7" y1="400" x2="750.7" y2="476" stroke="var(--border)" stroke-dasharray="3 4"/>
+  <line x1="844" y1="400" x2="844" y2="476" stroke="var(--border)" stroke-dasharray="3 4"/>
+  <line x1="564" y1="476" x2="844" y2="476" stroke="var(--border)"/>
+
+  <text x="564" y="396" class="sm b accent">Fluid Speech Pro ONNX dyn (fluid_dyn)</text>
+  <text x="912" y="396" text-anchor="end" class="sm muted">196 Edits</text>
+  <rect x="564" y="404" width="204.6" height="20" rx="4" fill="var(--accent)"/>
+  <rect x="772" y="403" width="56" height="22" fill="var(--surface)"/>
+  <text x="776.6" y="419" class="md b accent">4,38 %</text>
+
+  <text x="564" y="440" class="sm b c1">Stock Parakeet TDT 0.6B v3 int8</text>
+  <text x="912" y="440" text-anchor="end" class="sm muted">221 Edits</text>
+  <rect x="564" y="448" width="230.7" height="20" rx="4" fill="var(--c1)"/>
+  <rect x="798" y="447" width="56" height="22" fill="var(--surface)"/>
+  <text x="802.7" y="463" class="md b c1">4,94 %</text>
+
+  <text x="564" y="494" text-anchor="middle" class="sm muted">0 %</text>
+  <text x="657.3" y="494" text-anchor="middle" class="sm muted">2 %</text>
+  <text x="750.7" y="494" text-anchor="middle" class="sm muted">4 %</text>
+  <text x="844" y="494" text-anchor="middle" class="sm muted">6 %</text>
+  <text x="564" y="516" class="md b success">Δ −0,56 pp · 95 %-KI [−1,15; 0,00]</text>
+  <text x="564" y="536" class="sm muted">Clips besser / gleich / schlechter: 45 / 131 / 24</text>
+
+  <!-- Quantisierung -->
+  <rect x="24" y="568" width="912" height="94" rx="10" fill="var(--surface)" stroke="var(--border)"/>
+  <text x="48" y="596" class="h2">Quantisierung: dynamisch int8 (QUInt8) — echte int8-Kerne statt MatMulNBits-Dequant</text>
+  <text x="48" y="622" class="sm">Encoder: 196× DynamicQuantizeLinear + 219× MatMulInteger + 48× ConvInteger (30 Depthwise-/Subsampling-Convs bleiben fp32)</text>
+  <text x="48" y="642" class="sm">Decoder 2× DynamicQuantizedLSTM · Joiner 3× DynamicQuantizeLinear/MatMulInteger · 0× MatMulNBits (weight-only Fluid: MatMulNBits)</text>
+
+  <!-- Fußnote -->
+  <text x="24" y="688" class="xs muted">Daten: FLEURS (25 Sprachen: 200 Clips, 4.237 Wörter; de_de: 200 Clips, 4.471 Wörter) · Speed: 4 Clips, Median s/RTF · paired Bootstrap 1000×, Seed 123</text>
+  <text x="24" y="706" class="xs muted">Δ = Fluid Speech Pro ONNX dyn (fluid_dyn) − Stock Parakeet TDT 0.6B v3 int8 (Mikro-WER, pp) · Normalisierung wie eval_wer.py</text>
+</svg>

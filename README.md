@@ -69,6 +69,8 @@ Nutzung:
 
 Fluid Speech Pro als **dynamisch int8-quantisierter ONNX-Ordner** (`fluid_dyn`) für `sherpa-onnx` / Anti-Vocale. Quelle: HF `FluidVoice-Labs/fluid-speech-pro-onnx` (Rev. `fa588e9f…`, CC BY 4.0). Quantisierung mit `onnxruntime.quantization.quantize_dynamic` (`QuantType.QUInt8`, `MatMul`+`Conv`): Encoder 196× `DynamicQuantizeLinear` + 219× `MatMulInteger` + 48× `ConvInteger` (nur Pointwise-Convs; 30 Depthwise-/Subsampling-Convs bleiben fp32), 0× `MatMulNBits`; Decoder 2× `DynamicQuantizedLSTM`; Joiner 3× `DynamicQuantizeLinear`/`MatMulInteger`. Encoder-Metadaten: `model_type=nemo_transducer`, `feat_dim=128`, `vocab_size=8192`, `subsampling_factor=8`, `pred_hidden=640`, `pred_rnn_layers=2`, `normalize_type=per_feature`.
 
+![Ergebnisübersicht: fluid_dyn vs. Stock Parakeet TDT 0.6B v3 int8](docs/fluid-dyn-results-overview.svg)
+
 ## Download / GitHub Release `v1.1.0`
 
 Release: [`v1.1.0`](https://github.com/steimerbyte/fluid-speech-pro-litertlm/releases/tag/v1.1.0). Die 4 Modelldateien bilden einen self-contained Ordner (externe Gewichte eingebettet, `onnx.checker` OK):
@@ -107,6 +109,8 @@ Vollständige 25-Sprachen-Tabelle: [`dynamic-onnx/results_wer_table.md`](dynamic
 ## Deutsch-Test (FLEURS de_de, 200 Clips)
 
 FLEURS `de_de` test, erste 200 Clips, 4.471 Ref-Wörter, 2.817,9 s Audio, `sherpa-onnx` 2.0.4, 2 Threads, greedy; Normalisierung wie oben. 200-Clip-Test zur Absicherung der 8 de_de-Clips aus dem 25-Sprachen-Set.
+
+![Deutsch-Test WER: fluid_dyn vs. Stock Parakeet TDT 0.6B v3 int8](docs/fluid-dyn-german-wer.svg)
 
 | Modell | Edits/Ref-Wörter | Mikro-WER | Makro-WER | Clip-WER Median |
 |---|---:|---:|---:|---:|
