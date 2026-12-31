@@ -79,7 +79,7 @@ Release: [`v1.1.0`](https://github.com/steimerbyte/fluid-speech-pro-litertlm/rel
 | `decoder.int8.onnx` | 11.845.274 | `09e73f5ef2f6e7829972e8a6ad16f64133eec22fb4130be92df4830921188967` | [decoder.int8.onnx](https://github.com/steimerbyte/fluid-speech-pro-litertlm/releases/download/v1.1.0/decoder.int8.onnx) |
 | `joiner.int8.onnx` | 6.355.280 | `577cd3b4cc5257dcbc7b1c6645b896dfaba54ea7df429d76a954366c3dd3f411` | [joiner.int8.onnx](https://github.com/steimerbyte/fluid-speech-pro-litertlm/releases/download/v1.1.0/joiner.int8.onnx) |
 | `tokens.txt` | 93.939 | `d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d` | [tokens.txt](https://github.com/steimerbyte/fluid-speech-pro-litertlm/releases/download/v1.1.0/tokens.txt) |
-| `sha256sums-dyn.txt` | – | – | [sha256sums-dyn.txt](https://github.com/steimerbyte/fluid-speech-pro-litertlm/releases/download/v1.1.0/sha256sums-dyn.txt) (Prüfsummen der 4 Dateien; `sha256sum -c sha256sums-dyn.txt`) |
+| `sha256sums-dyn.txt` | 328 | `80d9d09c2783df63ac65e16e9332e626f2503450be10b3c4ca8274eb2ef333ae` | [sha256sums-dyn.txt](https://github.com/steimerbyte/fluid-speech-pro-litertlm/releases/download/v1.1.0/sha256sums-dyn.txt) (Prüfsummen der 4 Dateien; `sha256sum -c sha256sums-dyn.txt`) |
 
 Einbau in Anti-Vocale: die 4 Dateien in einen Ordner legen und per SAF importieren (Familie **Transducer**) — dasselbe Schema wie beim bisherigen ONNX-Ordner, nur Ordner austauschen. Details: [`dynamic-onnx/README.md`](dynamic-onnx/README.md).
 
